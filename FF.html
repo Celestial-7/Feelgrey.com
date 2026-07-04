@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝓓𝓮𝓪𝓵𝓼𝓸𝓷’𝓼 Phone Cases</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000000;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: #000000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00BFFF;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00BFFF;
+        }
+
+        .icons span {
+            font-size: 24px;
+            margin-left: 20px;
+            cursor: pointer;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .icons span:hover {
+            color: #00BFFF;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 10%;
+            background: linear-gradient(135deg, #00BFFF, #0077ff);
+            color: #fff;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: #000000;
+            color: #00BFFF;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #00BFFF;
+            color: #fff;
+        }
+
+        .products {
+            padding: 80px 10%;
+            text-align: center;
+            background-color: #0d0b0b;
+        }
+
+        .products h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .product-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .product {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 15px;
+            width: 250px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .product h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .product button {
+            padding: 10px 20px;
+            background-color: #00BFFF;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .product button:hover {
+            background-color: #0077ff;
+        }
+
+        .checkout {
+            padding: 80px 10%;
+            max-width: 600px;
+            margin: 0 auto;
+            display: none; /* Inicialmente oculto */
+        }
+
+        .checkout h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #333;
+            text-align: center;
+        }
+
+        .checkout form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .checkout label {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .checkout input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .checkout button {
+            padding: 12px 30px;
+            background-color: #00BFFF;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .checkout button:hover {
+            background-color: #0077ff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 10%;
+            background-color: #333;
+            color: #fff;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* Estilos para a seção de personalização */
+        .customization {
+            padding: 80px 10%;
+            text-align: center;
+            background-color: #0d0b0b;
+        }
+
+        .customization h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .customization canvas {
+            border: 2px solid #00BFFF;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .customization input[type="file"] {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">𝓓𝓮𝓪𝓵𝓼𝓸𝓷’𝓼</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="icons">
+            <span class="phone-icon">📱</span>
+            <span class="cart-icon">🛒</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- Seção Hero -->
+        <section class="hero">
+            <h1>Welcome to 𝓓𝓮𝓪𝓵𝓼𝓸𝓷’𝓼 Phone Cases</h1>
+            <p>High-quality phone cases for you</p>
+            <a href="#products" class="btn">Shop Now</a> <button class="btn" onclick="showCustomization()"></button>
+        </section>
+
+        <!-- Seção de Produtos -->
+        <section id="products" class="products">
+            <h2>Our Products</h2>
+            <div class="product-grid">
+                <div class="product" onclick="showCheckout()">
+                    <img src="https://euquefiz.com/wp-content/uploads/2022/09/iphone-11_8_.jpg" alt="Phone Case 1">
+                    <h3>Case 1</h3>
+                    <p>$19.99</p>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="product" onclick="showCheckout()">
+                    <img src="https://images.tcdn.com.br/img/img_prod/1033015/capa_para_celular_personalizada_com_sua_foto_677_1_2d517205a923781fb96ca8201bc0426f.jpg" alt="Phone Case 2">
+                    <h3>Case 2</h3>
+                    <p>$24.99</p>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="product" onclick="showCheckout()">
+                  <img src="https://empreender.nyc3.cdn.digitaloceanspaces.com/dropi/8ce3f12be26685faa7fbe3ac347ee15d.jpeg" alt="Phone Case 3">
+                  <h3>Case 3</h3>
+                  <p>$19.99</p>
+                  <button>Add to Cart</button>
+                </div>
+                <div class="product" onclick="showCheckout()">
+                  <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSjaiRY2LpMoTq68Bu6hdAulrwE6zKVIYAAMB28ZC0eU9FNnm-hc3hVb7OTBfE&usqp=CAc" alt="Phone Case 4">
+                  <h3>Case 4</h3>
+                  <p>$19.99</p>
+                  <button>Add to Cart</button>
+           
+              </div>
+              <div class="product" onclick="showCheckout()">
+                <img src="data:image/jpeg;base64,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" alt="Phone Case 5">
+                <h3>Case 5</h3>
+                <p>$19.99</p>
+                <button>Add to Cart</button>
+              
+                </div>
+                <div class="product" onclick="showCheckout()">
+                  <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRG_wziaXvqWEZiyqodFOcWRemIQh_O6LmiTZiAS9iGyJY41yjd7klQ2QYcSX6HrEuJPyrjD5ymF0Puaidf-W5T8nuhxocjiatfu-z8G96E2IXY&usqp=CAc" alt="Phone Case 6">
+                  <h3>Case 6</h3>
+                  <p>$19.99</p>
+                  <button>Add to Cart</button>
+
+        </section>
+
+        <!-- Seção de Personalização -->
+        <section class="customization">
+            <h2>Customize Your Phone Case</h2>
+            <canvas id="canvas" width="500" height="500"></canvas>
+            <br>
+            <input type="file" id="photo-upload" accept="image/*" />
+            <button onclick="applyPhoneLayer()">Apply Phone Layer</button>
+        </section>
+
+        <!-- Seção de Checkout -->
+        <section class="checkout" id="checkout">
+            <h2>Checkout</h2>
+            <form id="checkout-form">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="address">Shipping Address</label>
+                <input type="text" id="address" name="address" required>
+
+                <label for="card">Card Number</label>
+                <input type="text" id="card" name="card" required>
+
+                <label for="expiry">Expiry Date</label>
+                <input type="text" id="expiry" name="expiry" placeholder="MM/YY" required>
+
+                <label for="cvv">CVV</label>
+                <input type="text" id="cvv" name="cvv" required>
+
+                <button type="submit">Pay Now</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 AF Phone Cases. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.2.4/fabric.min.js"></script>
+    <script>
+        // Função para mostrar o checkout
+        function showCheckout() {
+            document.getElementById('checkout').style.display = 'block';
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+         // Verifica se o produto já está no carrinho
+         const existingProduct = cart.find(item => item.id === productId);
+            if (existingProduct) {
+                existingProduct.quantity += 1; // Aumenta a quantidade se já estiver no carrinho
+            } else {
+                cart.push({ id: productId, name, price, quantity: 1 }); // Adiciona novo produto ao carrinho
+            }
+
+
+        // Validação do formulário de checkout
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Payment successful! Thank you for your purchase.');
+            window.location.href = '#'; // Volta para o topo da página
+        });
+
+        // Manipulação de imagens com Fabric.js
+        const canvas = new fabric.Canvas('canvas');
+        let uploadedImage;
+
+        // Carregar imagem do usuário
+        document.getElementById('photo-upload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                fabric.Image.fromURL(event.target.result, (img) => {
+                    uploadedImage = img;
+                    canvas.add(uploadedImage);
+                    uploadedImage.scaleToWidth(500);
+                });
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Aplicar camada do telefone (iPhone)
+        function applyPhoneLayer() {
+            fabric.Image.fromURL('https://via.placeholder.com/500x500.png?text=iPhone+Case', (img) => {
+                img.set({
+                    left: 0,
+                    top: 0,
+                    selectable: false,
+                    opacity: 0.8 // Ajuste a opacidade para ver a foto por trás
+                });
+                canvas.add(img);
+            });
+        }
+    </script>
+</body>
+</html>
